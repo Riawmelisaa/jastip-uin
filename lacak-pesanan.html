@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Lacak Pesanan - Jastip UIN</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body><div class="app" style="padding:0;background:#f8fafc">
+<header class="pay-head"><a class="round" href="index.html" aria-label="Kembali"><i data-i="back"></i></a><div class="center"><small>Pesanan Saya</small><h1>Lacak Pesanan</h1></div><span class="round"></span></header>
+<main class="pay-body">
+  <form class="box track-find" id="form-lacak">
+    <b style="font-size:12px;letter-spacing:.6px;text-transform:uppercase">Cari dengan nomor pesanan</b>
+    <div class="row"><div class="search grow"><i data-i="search"></i><input id="no-pesanan" placeholder="contoh: ORD-2026-090" aria-label="Nomor pesanan" autocomplete="off"></div><button class="btn dark">Cari</button></div>
+    <p class="err" id="err-lacak" role="alert" hidden></p>
+  </form>
+
+  <section id="hasil-lacak" class="col" hidden>
+    <section class="box">
+      <div class="r" style="border-bottom:1px solid #f1f5f9"><b style="letter-spacing:.6px;text-transform:uppercase">● No. Pesanan</b><code data-lacak="no"></code></div>
+      <div class="r"><span>Penjual</span><b style="color:#1e293b" data-lacak="toko"></b></div>
+      <div class="r"><span>Pesanan</span><b style="color:#1e293b;text-align:right" data-lacak="item"></b></div>
+      <div class="r" style="border-top:1px dashed #e2e8f0;margin-top:6px;padding-top:12px">Total Dibayar<span>IDR <b style="font-size:18px;color:var(--g8)" data-lacak="total"></b></span></div>
+    </section>
+    <section class="box">
+      <div class="row between"><b style="font-size:12px;letter-spacing:.6px;text-transform:uppercase">Status Pesanan</b><span class="ok" data-lacak="status"></span></div>
+      <ol class="steps" id="tahap-lacak"></ol>
+    </section>
+    <button class="btn dark block" id="btn-terima" style="border-radius:16px;font-size:14px" hidden><i data-i="check"></i>Pesanan Sudah Saya Terima</button>
+    <a class="wa" href="https://wa.me/6281234567890" target="_blank"><i data-i="chat"></i>Tanya Penjual via WhatsApp</a>
+    <div class="note" style="background:#fff8dc"><i data-i="clock"></i><div>Status diperbarui oleh penjual setiap ada perkembangan. Ambil pesananmu setelah status <b>Siap Diambil</b>.</div></div>
+  </section>
+</main>
+<script src="js/app.js"></script></body></html>

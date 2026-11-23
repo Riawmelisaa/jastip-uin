@@ -67,3 +67,121 @@ $$('.check input').forEach(c => c.addEventListener('change', () => {
 const dr = $('#drawer'), sc = $('#scrim');
 if (dr && sc) new MutationObserver(() => sc.classList.toggle('open', dr.classList.contains('open')))
   .observe(dr, { attributes: true, attributeFilter: ['class'] });
+
+// Preview kartu saat menambah layanan (tambah-layanan.html)
+const nm = $('[data-nama]'), hg = $('[data-harga]');
+nm?.addEventListener('input', () => $('[data-prev-nama]').textContent = nm.value || 'Nama layanan');
+hg?.addEventListener('input', () => $('[data-prev-harga]').textContent = hg.value || '0');
+
+// Tampilkan / sembunyikan kata sandi (ikon mata)
+$$('[data-show-pass]').forEach(ic => ic.addEventListener('click', () => {
+  const inp = ic.parentElement.querySelector('input');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}));
+
+// Validasi form daftar akun penjual (daftar.html)
+$('#form-daftar')?.addEventListener('submit', e => {
+  const f = e.target, err = $('#err-daftar');
+  const u = f.username.value.trim(), p = f.password.value, p2 = f.password2.value;
+  let msg = '';
+  if (!u || !p || !p2) msg = 'Semua kolom wajib diisi.';
+  else if (!/^[a-zA-Z0-9_.]{3,20}$/.test(u)) msg = 'Nama pengguna 3–20 karakter (huruf, angka, titik, atau garis bawah).';
+  else if (p.length < 6) msg = 'Kata sandi minimal 6 karakter.';
+  else if (p !== p2) msg = 'Ulangi kata sandi tidak sama.';
+  if (msg) { e.preventDefault(); err.textContent = msg; err.hidden = false; }
+});
+
+// ===== Data layanan (sementara, sebelum ada backend) =====
+const LAYANAN = [
+  { id:'andrea-print', toko:'Andrea', nama:'Print Dokumen', ket:'Cepat, bersih, hemat', kategori:'Jasa Cetak', ikon:'printer', tone:'y', harga:1000, mulai:true,
+    link:'toko-andrea.html', item:'Print Dokumen A4/F4', status:'siap dicetak', merchant:'ANDREA PRINT & FOTOKOPI', no:'#ORD-2026-091', kembali:'toko-andrea.html', tahap:3, wa:'6281234567890' },
+  { id:'andrea-foto', toko:'Andrea', nama:'Pas Foto 3×4', ket:'Cetak 3 lembar, kertas matte', kategori:'Jasa Cetak', ikon:'user', tone:'y', harga:15000,
+    link:'toko-andrea.html', item:'Print 3 Foto Ukuran 3×4', status:'siap dicetak', merchant:'ANDREA PRINT & FOTOKOPI', no:'#ORD-2026-092', kembali:'toko-andrea.html', tahap:1, wa:'6281234567890' },
+  { id:'maya-nasgor', toko:'Maya', nama:'Nasi Goreng', ket:'Porsi pas dan lezat', kategori:'Kuliner', ikon:'utensils', tone:'', harga:10000,
+    link:'katalog.html', item:'Nasi Goreng Telur Suwir Komplit', status:'siap dibuat', merchant:'MAYA KULINER & CAMILAN', no:'#ORD-2026-090', kembali:'katalog.html', tahap:2, wa:'6281234567890' },
+];
+const rp = n => n.toLocaleString('id-ID');
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gambarIkon = (root = document) => $$('i[data-i]', root).forEach(el => {
+  el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[el.dataset.i]||''}"/></svg>`;
+});
+
+// ===== Beranda: filter budget + urutan harga (index.html) =====
+const daftar = $('#list-layanan');
+if (daftar) {
+  const inpSaldo = $('[data-rupiah]', $('.budget'));
+  const tampilkan = () => {
+    const saldo = Number(inpSaldo.value.replace(/\D/g, ''));
+    const urut = $('.seg button.on')?.dataset.sort || 'asc';
+    const hasil = LAYANAN.filter(l => !saldo || l.harga <= saldo)
+      .sort((a, b) => urut === 'asc' ? a.harga - b.harga : b.harga - a.harga);
+    daftar.innerHTML = hasil.map(l => `<a class="vcard" href="${l.link}"><div class="img ${l.tone}"><span class="tag">${esc(l.kategori)}</span><span class="ic"><i data-i="${l.ikon}"></i></span></div>
+      <div class="body"><h3>${esc(l.toko)} – ${esc(l.nama)}</h3><p>${esc(l.ket)}</p><b>${l.mulai ? 'Mulai ' : ''}Rp ${rp(l.harga)}</b></div></a>`).join('');
+    gambarIkon(daftar);
+    $('#kosong-layanan').hidden = hasil.length > 0;
+  };
+  inpSaldo.addEventListener('input', tampilkan);
+  $$('.seg button').forEach(b => b.addEventListener('click', tampilkan));
+  tampilkan();
+}
+
+// ===== Katalog: pencarian mitra & layanan (katalog.html) =====
+$('#cari')?.addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase();
+  let ada = 0;
+  $$('[data-mitra]').forEach(m => {
+    const cocok = !q || (m.textContent + ' ' + (m.dataset.cariEkstra || '')).toLowerCase().includes(q);
+    m.hidden = !cocok; if (cocok) ada++;
+  });
+  $('#kosong-cari').hidden = ada > 0;
+});
+
+// ===== Pembayaran: isi sesuai layanan yang dipesan (pembayaran.html?item=...) =====
+if ($('[data-pay]')) {
+  const id = new URLSearchParams(location.search).get('item');
+  const l = LAYANAN.find(x => x.id === id) || LAYANAN.find(x => x.id === 'maya-nasgor');
+  const isi = { toko: l.toko === 'Maya' ? 'Maya Kuliner & Camilan' : 'Andrea Print & Fotokopi', no: l.no, item: l.item,
+    status: l.status, total: rp(l.harga), merchant: l.merchant };
+  $$('[data-pay]').forEach(el => { const k = el.dataset.pay; if (k === 'kembali') el.href = l.kembali; else if (k === 'lacak') el.href = 'lacak-pesanan.html?no=' + l.no.slice(1); else if (k in isi) el.textContent = isi[k]; });
+  document.title = 'Pembayaran ' + l.no + ' - Jastip UIN';
+}
+
+// ===== Lacak pesanan pembeli (lacak-pesanan.html?no=ORD-2026-090) =====
+const formLacak = $('#form-lacak');
+if (formLacak) {
+  const TAHAP = [
+    ['Pesanan dibuat', 'Nomor pesanan sudah terbit'],
+    ['Pembayaran dikonfirmasi', 'Penjual sudah menerima pembayaranmu'],
+    ['Sedang diproses', 'Pesananmu sedang dikerjakan penjual'],
+    ['Siap diambil', 'Ambil di titik temu yang disepakati'],
+    ['Selesai', 'Pesanan sudah diterima'],
+  ];
+  const toko = l => l.toko === 'Maya' ? 'Maya Kuliner & Camilan' : 'Andrea Print & Fotokopi';
+  let aktif = null;
+  const tampil = l => {
+    aktif = l;
+    const isi = { no: l.no, toko: toko(l), item: l.item, total: rp(l.harga), status: TAHAP[l.tahap][0] };
+    $$('[data-lacak]').forEach(el => el.textContent = isi[el.dataset.lacak]);
+    $('#tahap-lacak').innerHTML = TAHAP.map(([j, k], i) => {
+      const kelas = i < l.tahap || l.tahap === TAHAP.length - 1 ? 'done' : i === l.tahap ? 'now' : '';
+      return `<li class="${kelas}"><span class="dot">${kelas === 'done' ? '✓' : ''}</span><div><b>${j}</b><small>${i > l.tahap ? 'Menunggu' : k}</small></div></li>`;
+    }).join('');
+    $('#btn-terima').hidden = l.tahap !== 3;
+    $('#hasil-lacak .wa').href = 'https://wa.me/' + l.wa + '?text=' + encodeURIComponent('Halo, saya mau tanya pesanan ' + l.no);
+    $('#hasil-lacak').hidden = false;
+    $('#err-lacak').hidden = true;
+    history.replaceState(null, '', '?no=' + l.no.slice(1));
+  };
+  const cari = q => {
+    const no = '#' + q.trim().toUpperCase().replace(/^#/, '');
+    const l = LAYANAN.find(x => x.no === no);
+    if (l) return tampil(l);
+    $('#hasil-lacak').hidden = true;
+    $('#err-lacak').textContent = q.trim() ? 'Nomor pesanan ' + no + ' tidak ditemukan. Cek lagi nomornya di halaman pembayaran.' : 'Masukkan nomor pesanan dulu.';
+    $('#err-lacak').hidden = false;
+  };
+  formLacak.addEventListener('submit', e => { e.preventDefault(); cari($('#no-pesanan').value); });
+  $('#btn-terima').addEventListener('click', () => { aktif.tahap = 4; tampil(aktif); });
+  const awal = new URLSearchParams(location.search).get('no');
+  if (awal) { $('#no-pesanan').value = awal; cari(awal); }
+}

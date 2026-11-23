@@ -4,13 +4,14 @@
   <div class="row"><a class="btn round flat" href="index.html"><i data-i="back"></i></a>
     <div><div style="font-size:16px;letter-spacing:.8px;text-transform:uppercase">Eksplorasi Katalog</div><div style="font-size:16px">Semua Penyedia Barang &amp; Jasa</div></div></div>
   <p style="font-size:16px;line-height:24px">Pilihan mitra mahasiswa dan jasa kampus terpercaya yang siap melayani kebutuhan harianmu.</p>
-  <div class="search"><i data-i="search"></i><input placeholder="Cari jasa cetak, print, makanan, titip barang..."><i data-i="sliders"></i></div>
+  <div class="search"><i data-i="search"></i><input id="cari" type="search" placeholder="Cari jasa cetak, print, makanan, titip barang..." aria-label="Cari layanan"><i data-i="sliders"></i></div>
   <h3 style="font-size:16px;letter-spacing:.8px;text-transform:uppercase">Daftar Mitra Terverifikasi</h3>
-  <article class="vcard2"><div class="row"><span class="ic"><i data-i="printer"></i></span><b>Andrea Print &amp; Fotokopi</b></div>
+  <article class="vcard2" data-mitra data-cari-ekstra="jasa cetak fotokopi"><div class="row"><span class="ic"><i data-i="printer"></i></span><b>Andrea Print &amp; Fotokopi</b></div>
     <div class="sv"><h4>Layanan Unggulan Pas Budget:</h4><div><span>Print Dokumen HVS (Hitam/Warna)</span><b>Rp 1.000 / 3 lbr</b></div><div><span>Cetak Pas 3 Foto 3x4</span><b>Rp 15.000</b></div></div>
-    <div class="row" style="margin-top:12px"><a class="btn flat" href="toko-andrea.html"><i data-i="store"></i>Lihat Etalase</a><a class="btn flat" href="pembayaran.html"><i data-i="bolt"></i>Pesan Sekarang</a></div></article>
-  <article class="vcard2"><div class="row"><span class="ic"><i data-i="utensils"></i></span><b>Maya Kuliner &amp; Camilan</b></div>
+    <div class="row" style="margin-top:12px"><a class="btn flat" href="toko-andrea.html"><i data-i="store"></i>Lihat Etalase</a><a class="btn flat" href="pembayaran.html?item=andrea-print"><i data-i="bolt"></i>Pesan Sekarang</a></div></article>
+  <article class="vcard2" data-mitra data-cari-ekstra="makanan kuliner"><div class="row"><span class="ic"><i data-i="utensils"></i></span><b>Maya Kuliner &amp; Camilan</b></div>
     <div class="sv"><h4>Layanan Unggulan Pas Budget:</h4><div><span>Nasi Goreng Telur Suwir Komplit</span><b>Rp 10.000</b></div></div>
-    <a class="btn block flat" style="margin-top:12px" href="pembayaran.html"><i data-i="bag"></i>Pesan Sekarang</a></article>
+    <a class="btn block flat" style="margin-top:12px" href="pembayaran.html?item=maya-nasgor"><i data-i="bag"></i>Pesan Sekarang</a></article>
+  <p id="kosong-cari" class="empty" hidden>Tidak ada mitra atau layanan yang cocok dengan pencarianmu.</p>
 </main><div class="bar"></div>
 <script src="js/app.js"></script></body></html>

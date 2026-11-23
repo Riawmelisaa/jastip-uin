@@ -1,19 +1,20 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Pembayaran - Jastip UIN</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body><div class="app" style="padding:0;background:#f8fafc">
-<header class="pay-head"><a class="round" href="katalog.html"><i data-i="back"></i></a><div class="center"><small>Cetak Express</small><h1>Konfirmasi Pesanan</h1></div><span class="round"></span></header>
+<header class="pay-head"><a class="round" href="katalog.html" data-pay="kembali"><i data-i="back"></i></a><div class="center"><small data-pay="toko">Maya Kuliner &amp; Camilan</small><h1>Konfirmasi Pesanan</h1></div><span class="round"></span></header>
 <main class="pay-body">
   <div class="timer"><span class="ic"><i data-i="clock"></i></span><div><b>Selesaikan Pembayaran</b><span>Otomatis dibatalkan dalam</span></div><code id="t">14:58</code></div>
-  <section class="box"><div class="r" style="border-bottom:1px solid #f1f5f9"><b style="letter-spacing:.6px;text-transform:uppercase">● No. Pesanan</b><code>#CTK-202610-8841</code></div>
-    <div class="r"><b style="color:#1e293b;font-size:14px">Nasi goreng</b><span class="ok">siap dibuat</span></div>
-    <div class="r" style="border-top:1px dashed #e2e8f0;margin-top:6px;padding-top:12px">Total Tagihan<span>IDR <b style="font-size:20px;color:var(--g8)">10.000</b></span></div></section>
+  <section class="box"><div class="r" style="border-bottom:1px solid #f1f5f9"><b style="letter-spacing:.6px;text-transform:uppercase">● No. Pesanan</b><code data-pay="no">#ORD-2026-090</code></div>
+    <div class="r"><b style="color:#1e293b;font-size:14px" data-pay="item">Nasi Goreng Telur Suwir Komplit</b><span class="ok" data-pay="status">siap dibuat</span></div>
+    <div class="r" style="border-top:1px dashed #e2e8f0;margin-top:6px;padding-top:12px">Total Tagihan<span>IDR <b style="font-size:20px;color:var(--g8)" data-pay="total">10.000</b></span></div></section>
   <section class="qris"><header><span>QRIS <small style="display:inline;font-weight:700">• Standar Pembayaran Nasional</small></span><span class="pill">Bebas Biaya Admin</span></header>
-    <small style="margin-top:12px;letter-spacing:.6px">NMID: ID1020240982390</small><b style="font-size:16px">Nasi nyam nyam</b>
+    <small style="margin-top:12px;letter-spacing:.6px">NMID: ID1020240982390</small><b style="font-size:16px" data-pay="merchant">MAYA KULINER &amp; CAMILAN</b>
     <div class="code"></div>
     <small>Dukung BCA, Mandiri, BRI, BNI, GoPay, OVO, ShopeePay &amp; Dana</small>
     <div class="acts"><button class="btn"><i data-i="download"></i>Simpan QR</button><button class="btn"><i data-i="copy"></i>Salin Nominal</button></div></section>
   <section class="box"><b style="font-size:12px;letter-spacing:.6px;text-transform:uppercase">Panduan Pembayaran Singkat</b>
-    <ol class="guide"><li>Buka aplikasi m-Banking atau e-Wallet favorit Anda.</li><li>Pilih menu <b>Pindai / Scan QRIS</b>.</li><li>Arahkan kamera ke kode di atas atau masukkan gambar tangkapan layar.</li><li>Periksa nama penerima: <b>PERCETAKAN BERKAH JAYA</b>.</li><li>Klik bayar dan simpan bukti transaksi pembayaran.</li></ol></section>
+    <ol class="guide"><li>Buka aplikasi m-Banking atau e-Wallet favorit Anda.</li><li>Pilih menu <b>Pindai / Scan QRIS</b>.</li><li>Arahkan kamera ke kode di atas atau masukkan gambar tangkapan layar.</li><li>Periksa nama penerima: <b data-pay="merchant">MAYA KULINER &amp; CAMILAN</b>.</li><li>Klik bayar dan simpan bukti transaksi pembayaran.</li></ol></section>
 </main>
 <footer class="pay-foot"><a class="wa" href="https://wa.me/6281234567890" target="_blank"><i data-i="chat"></i>Konfirmasi ke Penjual</a>
+  <a class="btn block flat" data-pay="lacak" href="lacak-pesanan.html" style="border-radius:16px"><i data-i="clock"></i>Lacak Status Pesanan</a>
   <u style="font-size:12px;color:#64748b">Hubungi penjual untuk info lebih lanjut</u><small>Tampilan Pratinjau Pembayaran Pelanggan • Terverifikasi Aman</small></footer>
 <script>let s=898;setInterval(()=>{if(s>0)s--;document.getElementById('t').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)</script>
 <script src="js/app.js"></script></body></html>
