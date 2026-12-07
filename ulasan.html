@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ulasan - Jastip UIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body><div class="app">
+<header class="verify-header"><a href="katalog.html" class="verify-back"><i data-i="back"></i></a><div><small>JASTIP UIN</small><h1>Penilaian & Ulasan</h1></div></header>
+<main class="verify-content">
+<section class="verify-intro"><div class="verify-icon"><i data-i="star"></i></div><h2>Bagaimana pengalamanmu?</h2><p>Berikan penilaian untuk membantu pengguna lain mengenal layanan ini.</p></section>
+<form id="form-ulasan" class="verify-form">
+<div class="verify-group"><label for="rating">Rating</label><select id="rating" name="rating" required><option value="">Pilih rating</option><option value="5">★★★★★ — Sangat puas</option><option value="4">★★★★ — Puas</option><option value="3">★★★ — Cukup</option><option value="2">★★ — Kurang</option><option value="1">★ — Tidak puas</option></select></div>
+<div class="verify-group"><label for="komentar">Ulasan</label><textarea id="komentar" name="komentar" rows="4" maxlength="500" placeholder="Ceritakan pengalamanmu..." required></textarea></div>
+<button class="btn dark block" type="submit">Kirim Ulasan</button>
+</form>
+<section class="col"><h2 style="font-size:16px">Ulasan Pengguna</h2><div id="daftar-ulasan" class="col"></div></section>
+</main><div class="home-ind"></div></div><script src="js/app.js"></script></body></html>

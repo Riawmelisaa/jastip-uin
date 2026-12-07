@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifikasi Mahasiswa - Jastip UIN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="app verify-page">
+
+  <header class="verify-header">
+    <a href="index.html" class="verify-back">
+      <i data-i="back"></i>
+    </a>
+    <div>
+      <small>JASTIP UIN</small>
+      <h1>Verifikasi Mahasiswa</h1>
+    </div>
+  </header>
+
+  <main class="verify-content">
+
+    <section class="verify-intro">
+      <div class="verify-icon">
+        <i data-i="user"></i>
+      </div>
+      <h2>Verifikasi Identitasmu</h2>
+      <p>
+        Lengkapi data diri dan unggah KTM untuk
+        mengajukan verifikasi sebagai mahasiswa
+        UIN Bandung.
+      </p>
+    </section>
+
+    <section class="verify-info">
+      <i data-i="file"></i>
+      <div>
+        <b>Persiapkan KTM kamu</b>
+        <p>
+          Pastikan foto KTM terlihat jelas dan
+          informasi di dalamnya dapat dibaca.
+        </p>
+      </div>
+    </section>
+
+    <form id="form-verifikasi" class="verify-form">
+
+      <div class="verify-group">
+        <label for="nama-mahasiswa">Nama Lengkap</label>
+        <input
+          type="text"
+          id="nama-mahasiswa"
+          name="nama"
+          placeholder="Masukkan nama lengkap"
+          required
+        >
+      </div>
+
+      <div class="verify-group">
+        <label for="nim-mahasiswa">Nomor Induk Mahasiswa (NIM)</label>
+        <input
+          type="text"
+          id="nim-mahasiswa"
+          name="nim"
+          placeholder="Masukkan NIM"
+          required
+        >
+      </div>
+
+
+      <div class="verify-group">
+        <label for="foto-ktm">Foto Kartu Tanda Mahasiswa (KTM)</label>
+
+        <label class="verify-upload" for="foto-ktm">
+          <i data-i="up"></i>
+          <b>Pilih Foto KTM</b>
+          <small>Format gambar, maksimal 2 MB</small>
+          <span id="nama-file-ktm">Belum ada file dipilih</span>
+        </label>
+
+        <input
+          type="file"
+          id="foto-ktm"
+          name="ktm"
+          accept="image/*"
+        >
+      </div>
+
+      <p id="err-verifikasi" class="verify-error" role="alert" hidden></p>
+
+      <button type="submit" class="btn dark block verify-submit">
+        Kirim Pengajuan <i data-i="arrow"></i>
+      </button>
+
+    </form>
+
+    <section id="status-verifikasi" class="verify-status" hidden>
+      <div class="verify-status-icon">
+        <i data-i="clock"></i>
+      </div>
+      <h3>Pengajuan Berhasil Dikirim!</h3>
+        <p>
+          Data verifikasi kamu sudah berhasil dikirim.
+          Silakan tunggu admin memeriksa dan memverifikasi
+          akun kamu.
+        </p>
+      <span id="label-status" class="verify-badge">
+        Menunggu verifikasi
+      </span>
+      <div class="verify-detail" id="detail-verifikasi"></div>
+
+      <button type="button" id="ubah-verifikasi" class="btn block flat">
+        Ubah Pengajuan
+      </button>
+    </section>
+
+    
+
+  </main>
+
+  <div class="home-ind"></div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

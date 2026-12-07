@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Masuk - Jastip UIN</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shrikhand&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body class="auth"><div class="app">
+<div class="brand"><div class="u">U</div><h1>Jastip UIN</h1><span>● PORTAL MITRA PENJUAL</span></div>
+<nav class="tabs"><a href="daftar.html">SIGN UP</a><a class="on" href="masuk.html">SIGN IN</a></nav>
+
+<form class="form" id="form-masuk" novalidate>
+  <h2>Masuk ke Jastip UIN</h2>
+  <p>Masuk untuk melanjutkan aktivitasmu</p>
+
+  <div>
+    <label>Nama Pengguna</label>
+    <div class="field">
+      <i data-i="user"></i>
+      <input name="username"
+        placeholder="Masukkan nama pengguna"
+        autocomplete="username">
+    </div>
+  </div>
+
+  <div>
+    <label>Kata Sandi</label>
+    <div class="field">
+      <input name="password" type="password"
+        placeholder="Masukkan kata sandi"
+        autocomplete="current-password">
+      <i data-i="eye" data-show-pass></i>
+    </div>
+  </div>
+
+  <p class="err" id="err-masuk" role="alert" hidden></p>
+
+  <button class="btn dark block"
+    style="border-radius:20px;font-size:14px">
+    Masuk Sekarang <i data-i="arrow"></i>
+  </button>
+
+  <small class="center" style="font-size:12px">
+    Belum punya akun?
+    <a href="daftar.html"
+      style="font-weight:800;text-decoration:underline">
+      Daftar sekarang
+    </a>
+  </small>
+</form>
+
+<script src="js/app.js"></script></body></html>
