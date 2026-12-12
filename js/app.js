@@ -44,6 +44,34 @@ const readJSON = (key, fallback) => {
 };
 const writeJSON = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 
+const api = async (url, options = {}) => {
+  const response = await fetch(url, {
+    ...options,
+    headers: options.headers || (options.body ? { 'Content-Type': 'application/json' } : {})
+  });
+  const data = response.headers.get('content-type')?.includes('application/json')
+    ? await response.json()
+    : null;
+  if (!response.ok) throw new Error(data?.message || 'Terjadi kesalahan pada server.');
+  return data;
+};
+
+(async () => {
+  const page = location.pathname.split('/').pop() || 'index.html';
+  const publicPages = ['masuk.html', 'daftar.html', 'admin-login.html', 'verifikasi.html'];
+  try {
+    const { user } = await api('/api/auth/me');
+    if (user) {
+      simpanSesi(user);
+      if (['masuk.html', 'daftar.html'].includes(page)) {
+        location.replace(user.role === 'penjual' ? 'toko-penjual.html' : 'index.html');
+      }
+    }
+  } catch {
+    if (!publicPages.includes(page)) location.replace('masuk.html');
+  }
+})();
+
 document.querySelectorAll('i[data-i]').forEach(el => {
   el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[el.dataset.i] || ''}"/></svg>`;
 });
@@ -87,15 +115,21 @@ const ambilSesi = () => readJSON('jastip_sesi', null);
 const simpanSesi = akun => writeJSON('jastip_sesi', {
   username: akun.username, role: akun.role
 });
-const keluar = () => {
+const keluar = async () => {
+  try {
+    await api('/api/auth/logout', { method: 'POST' });
+  } catch (_) {
+    // Tetap lanjut logout di frontend meskipun request server gagal.
+  }
   localStorage.removeItem('jastip_sesi');
-  location.href = 'masuk.html';
+  localStorage.removeItem('jastip_admin_session');
+  location.replace('masuk.html');
 };
 
 // ===== Pendaftaran =====
 const formDaftar = $('#form-daftar');
 if (formDaftar) {
-  formDaftar.addEventListener('submit', e => {
+  formDaftar.addEventListener('submit', async e => {
     e.preventDefault();
     const f = formDaftar.elements;
     const username = f.namedItem('username').value.trim();
@@ -103,93 +137,54 @@ if (formDaftar) {
     const password2 = f.namedItem('password2').value;
     const role = f.namedItem('role').value;
     const error = $('#err-daftar');
-    let message = '';
 
-    if (!username || !password || !password2) message = 'Semua kolom wajib diisi.';
-    else if (!/^[a-zA-Z0-9_.]{3,20}$/.test(username)) message = 'Username harus 3–20 karakter (huruf, angka, titik, atau garis bawah).';
-    else if (password.length < 6) message = 'Kata sandi minimal 6 karakter.';
-    else if (password !== password2) message = 'Konfirmasi kata sandi tidak cocok.';
-    else if (!['pembeli','penjual'].includes(role)) message = 'Jenis akun tidak valid.';
-
-    const accounts = ambilAkun();
-    if (!message && accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
-      message = 'Nama pengguna sudah digunakan.';
+    if (!username || !password || !password2) {
+      error.textContent = 'Semua kolom wajib diisi.'; error.hidden = false; return;
     }
-    if (message) {
-      error.textContent = message;
+    if (!/^([a-zA-Z0-9_.]){3,20}$/.test(username)) {
+      error.textContent = 'Username harus 3–20 karakter.'; error.hidden = false; return;
+    }
+    if (password.length < 6) {
+      error.textContent = 'Kata sandi minimal 6 karakter.'; error.hidden = false; return;
+    }
+    if (password !== password2) {
+      error.textContent = 'Konfirmasi kata sandi tidak cocok.'; error.hidden = false; return;
+    }
+
+    try {
+      await api('/api/auth/register', { method: 'POST', body: JSON.stringify({ username, password, role }) });
+      localStorage.setItem('jastip_pending_username', username);
+      location.href = 'verifikasi.html';
+    } catch (err) {
+      error.textContent = err.message;
       error.hidden = false;
-      return;
     }
-
-    accounts.push({ username, password, role, verified:false, createdAt:new Date().toISOString() });
-    simpanAkun(accounts);
-    localStorage.setItem('jastip_pending_username', username);
-    location.href = 'verifikasi.html';
   });
 }
 
 // ===== Login =====
 const formMasuk = $('#form-masuk');
 if (formMasuk) {
-  formMasuk.addEventListener('submit', e => {
+  formMasuk.addEventListener('submit', async e => {
     e.preventDefault();
     const f = formMasuk.elements;
     const username = f.namedItem('username').value.trim();
     const password = f.namedItem('password').value;
     const error = $('#err-masuk');
-    const account = ambilAkun().find(a =>
-      a.username.toLowerCase() === username.toLowerCase() && a.password === password
-    );
 
-    if (!username || !password || !account) {
-      error.textContent = 'Nama pengguna atau kata sandi salah.';
-      error.hidden = false;
-      return;
-    }
-    if (!account.verified) {
-      localStorage.setItem('jastip_pending_username', account.username);
-      const request = readJSON('jastip_pengajuan_' + account.username, null);
-      if (request?.status === 'Menunggu verifikasi') {
-        alert('Pengajuanmu masih menunggu persetujuan admin.');
-      } else if (request?.status === 'Ditolak') {
-        alert('Pengajuan sebelumnya ditolak. Silakan periksa dan ajukan kembali.');
-      } else {
-        alert('Akun belum terverifikasi. Silakan lengkapi pengajuan.');
+    try {
+      const result = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+      simpanSesi(result.user);
+      if (!result.user.verified) {
+        localStorage.setItem('jastip_pending_username', result.user.username);
+        location.href = 'verifikasi.html';
+        return;
       }
-      location.href = 'verifikasi.html';
-      return;
+      location.href = result.user.role === 'penjual' ? 'toko-penjual.html' : 'index.html';
+    } catch (err) {
+      error.textContent = err.message;
+      error.hidden = false;
     }
-    
-simpanSesi(account);
-
-// Periksa apakah ada notifikasi persetujuan baru
-const request = readJSON(
-  'jastip_pengajuan_' + account.username,
-  null
-);
-
-if (
-  account.verified &&
-  request?.status === 'Terverifikasi' &&
-  !request.notified
-) {
-  alert(
-    'Selamat! Akun kamu sudah berhasil diverifikasi oleh admin. Sekarang kamu bisa menggunakan Jastip UIN.'
-  );
-
-  request.notified = true;
-
-  writeJSON(
-    'jastip_pengajuan_' + account.username,
-    request
-  );
-}
-
-// Arahkan sesuai jenis akun
-location.href = account.role === 'penjual'
-  ? 'toko-penjual.html'
-  : 'index.html';
-
   });
 }
 
@@ -507,16 +502,20 @@ if(formLacak){
 const ADMIN_DEMO = { username: 'admin', password: 'admin123' };
 const adminLoginForm = $('#form-admin-login');
 if (adminLoginForm) {
-  adminLoginForm.addEventListener('submit', e => {
+  adminLoginForm.addEventListener('submit', async e => {
     e.preventDefault();
     const username = adminLoginForm.elements.namedItem('username').value.trim();
     const password = adminLoginForm.elements.namedItem('password').value;
     const error = $('#err-admin-login');
-    if (username === ADMIN_DEMO.username && password === ADMIN_DEMO.password) {
+    try {
+      await api('/api/auth/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password })
+      });
       writeJSON('jastip_admin_session', { username, loginAt: Date.now() });
       location.href = 'admin.html';
-    } else {
-      error.textContent = 'Username atau password admin tidak sesuai.';
+    } catch (err) {
+      error.textContent = err.message || 'Username atau password admin tidak sesuai.';
       error.hidden = false;
     }
   });
@@ -573,8 +572,8 @@ if (adminList) {
     if ($('#admin-daftar-pesanan')) $('#admin-daftar-pesanan').innerHTML = orders.length ? orders.map(o => `<p class="admin-review"><b>${esc(o.no)}</b> — ${esc(o.item)}<br>Rp ${rp(o.harga)} · ${esc(o.status)}</p>`).join('') : '<p class="empty">Belum ada transaksi simulasi.</p>';
   }
 }
-$('#admin-logout')?.addEventListener('click', () => {
-  localStorage.removeItem('jastip_admin_session'); location.href = 'admin-login.html';
+$('#admin-logout')?.addEventListener('click', async () => {
+  await keluar();
 });
 
 // ===== Rating dan ulasan per toko =====
